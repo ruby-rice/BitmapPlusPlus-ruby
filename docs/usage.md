@@ -152,6 +152,8 @@ For detailed API documentation, see the [API Reference](api/Bmp/Bitmap.md).
 | `new(other)` | Copy constructor |
 | `width` | Get image width |
 | `height` | Get image height |
+| `size` | Total pixel count (`width * height`) |
+| `empty?` | `true` if the bitmap has no pixels |
 | `clear(color = Black)` | Fill entire image with color |
 | `get(x, y)` | Get pixel at coordinates |
 | `set(x, y, color)` | Set pixel at coordinates |
@@ -172,6 +174,9 @@ For detailed API documentation, see the [API Reference](api/Bmp/Bitmap.md).
 | `load(filename)` | Load from BMP file |
 | `each` | Iterate over pixels |
 | `each_reverse` | Iterate in reverse |
+| `assign(other)` | Copy `other` into this bitmap |
+| `==`, `!=` | Compare two bitmaps |
+| `inspect`, `to_s` | String representations |
 
 ### Bmp::Pixel
 
@@ -182,4 +187,6 @@ For detailed API documentation, see the [API Reference](api/Bmp/Bitmap.md).
 | `new(r, g, b)` | Create from RGB components |
 | `r`, `g`, `b` | Access color components |
 | `r=`, `g=`, `b=` | Set color components |
+| `assign(other)` | Copy RGB from `other` |
 | `==`, `!=` | Comparison operators |
+| `inspect`, `to_s` | String representations |

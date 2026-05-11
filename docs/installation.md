@@ -4,7 +4,9 @@
 
 - Ruby 3.0 or higher
 - A C++17 compatible compiler
-- Rice gem (automatically installed as a dependency)
+- [CMake](https://cmake.org/) 3.26 or higher (the build uses
+  `CMakePresets.json`; the [Rice C++ FetchContent](https://github.com/ruby-rice/rice)
+  step pulls Rice in automatically)
 
 ## Install from RubyGems
 
@@ -15,8 +17,8 @@ gem install bitmap-plus-plus -- --preset [linux-release|macos-release|mingw-rele
 ## Install from Source
 
 ```bash
-git clone https://github.com/cfis/bitmap_plus_plus-ruby.git
-cd bitmap-plus-plus-ruby
+git clone https://github.com/ruby-rice/BitmapPlusPlus-ruby.git
+cd BitmapPlusPlus-ruby
 bundle install
 rake compile
 rake install

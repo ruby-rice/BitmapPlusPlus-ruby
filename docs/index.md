@@ -15,9 +15,9 @@ Ruby bindings for [BitmapPlusPlus](https://github.com/baderouaich/BitmapPlusPlus
 
 ## About This Project
 
-This gem serves as both a useful library and a **practical example of using [Rice](https://github.com/ruby-rice/rice) to create Ruby bindings for C++ libraries**.
+This gem serves as both a useful library and a **practical example of using [Rice](https://github.com/ruby-rice/rice) and [ruby-bindgen](https://github.com/ruby-rice/ruby-bindgen) to create Ruby bindings for C++ libraries**.
 
-Rice is a C++ header-only library that makes it easy to create Ruby extensions. See the [About Rice](about-rice.md) page for details on the Rice features demonstrated in this project.
+Rice is a C++ header-only library that makes it easy to create Ruby extensions. ruby-bindgen drives the binding generation from C++ headers. See the [Rice Guide](rice-guide.md) page for the Rice features demonstrated, and [Regenerating](regenerating.md) for the end-to-end workflow.
 
 ## License
 
