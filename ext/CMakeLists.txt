@@ -19,8 +19,12 @@ include(FetchContent)
 
 FetchContent_Declare(
   rice
-  GIT_REPOSITORY https://github.com/ruby-rice/rice.git
-  GIT_TAG master
+  # Manual: pin to the local Rice checkout so in-flight Rice changes are
+  # picked up without a release/republish cycle. Switch back to
+  # GIT_REPOSITORY + GIT_TAG once we want builds tied to a tagged release.
+  #GIT_REPOSITORY https://github.com/ruby-rice/rice.git
+  #GIT_TAG master
+  SOURCE_DIR "C:/Source/rice"
 )
 FetchContent_MakeAvailable(rice)
 

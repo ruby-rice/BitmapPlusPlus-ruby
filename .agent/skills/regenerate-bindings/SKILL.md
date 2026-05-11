@@ -44,31 +44,16 @@ The CMake step writes `CMakeLists.txt` and `CMakePresets.json`.
 
 ## Mandatory manual edits after regeneration
 
-ruby-bindgen overwrites the project wrapper and CMake files on every run,
-so three hooks must be re-applied each time. All are marked `// Manual` in
+ruby-bindgen overwrites the project wrapper and CMake files on every
+run, so two files need post-regen edits. Both are marked `// Manual` in
 the source so they're easy to find.
 
-(`ext/bitmap_plus_plus_ruby_include.hpp` is *not* in this list — `rice.rb`
-line 421 preserves it once it exists, so any project-wide includes that
-can safely appear in every TU live there.)
+`ext/bitmap_plus_plus_ruby_include.hpp` is *not* in this list — `rice.rb`
+line 421 preserves it once it exists. The `#include <rice/api.hpp>` for
+Rice introspection lives there permanently and survives every regen.
 
-**1. `ext/bitmap_plus_plus_ruby-rb.hpp`** — add `<rice/api.hpp>`. It
-defines `Init_Module_Registry` without `inline`, so it can only be
-included by ONE translation unit; the wrapper hpp is that unit. Putting
-it in `bitmap_plus_plus_ruby_include.hpp` instead produces an
-`LNK2005 Init_Module_Registry already defined` link failure.
-
-```cpp
-#pragma once
-
-#include <rice/rice.hpp>
-// Manual: <rice/api.hpp> defines Init_Module_Registry without `inline`, so it
-// can only be pulled into ONE translation unit — the project wrapper's.
-#include <rice/api.hpp>
-```
-
-**2. `ext/bitmap_plus_plus_ruby-rb.cpp`** — add the refinements include
-and the two extra init calls (refinements + Rice introspection):
+**1. `ext/bitmap_plus_plus_ruby-rb.cpp`** — add the refinements include
+and two extra init calls (refinements + Rice introspection):
 
 ```cpp
 #include "./BitmapPlusPlus-rb.hpp"
@@ -90,8 +75,18 @@ void Init_bitmap_plus_plus_ruby()
 }
 ```
 
-**3. `ext/CMakeLists.txt`** — add `add_subdirectory("refinements")` to
-the Subdirectories section:
+**2. `ext/CMakeLists.txt`** — two edits, both already marked `// Manual`:
+
+```cmake
+FetchContent_Declare(
+  rice
+  # Manual: pin to the local Rice checkout so in-flight Rice changes are
+  # picked up without a release/republish cycle.
+  #GIT_REPOSITORY https://github.com/ruby-rice/rice.git
+  #GIT_TAG master
+  SOURCE_DIR "C:/Source/rice"
+)
+```
 
 ```cmake
 # Subdirectories
@@ -101,6 +96,17 @@ add_subdirectory("refinements")
 
 `ext/refinements/` itself (the `bitmap_plus_plus-rb.cpp/.hpp` and
 `CMakeLists.txt` inside it) is **never** touched by ruby-bindgen.
+
+### Why rice/api.hpp lives in the central include
+
+Older versions of `<rice/api.hpp>` declared `Init_Module_Registry` and
+`Init_Type_Registry` without `inline`, which forced the header into
+exactly one TU (the wrapper) — putting it in the central include
+produced `LNK2005 Init_Module_Registry already defined`. Both functions
+gained `inline` upstream, so the header is now safe to pull into every
+TU via `bitmap_plus_plus_ruby_include.hpp`. If a future Rice change
+reintroduces a non-`inline` function in `api.hpp`, the link error
+returns and the include needs to move back to `bitmap_plus_plus_ruby-rb.hpp`.
 
 ## Adding new refinements
 
@@ -139,11 +145,11 @@ Linux/macOS presets drop it directly in `lib/`.
 - **Never run a regeneration without explicit user authorization.** It
   overwrites the project wrapper and CMake files, removing the two
   required manual edits above until you re-apply them.
-- **Re-apply all three manual edits after every regeneration.** Tests
-  fail immediately if you forget the refinements edits — `Pixel#assign`,
+- **Re-apply both manual edits after every regeneration.** Tests fail
+  immediately if you forget the refinements wiring — `Pixel#assign`,
   `Bitmap#size`, `#empty?`, the custom `inspect`/`to_s` all live there.
-  The build fails outright if you forget the `<rice/api.hpp>` edit (the
-  `Init_Rice_Api()` call won't link).
+  CMake will fetch a fresh Rice from github (overwriting your local
+  Rice work-in-progress) if you forget the `SOURCE_DIR` edit.
 - **Run the CMake config after the Rice config**, not before — the CMake
   step scans `output:` for `*-rb.cpp` files, so an empty output produces
   an empty source list.

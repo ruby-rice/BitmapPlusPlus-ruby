@@ -3,10 +3,6 @@
 #pragma once
 
 #include <rice/rice.hpp>
-// Manual: <rice/api.hpp> defines Init_Module_Registry without `inline`, so it
-// can only be pulled into ONE translation unit — the project wrapper's. Keep
-// it here, not in bitmap_plus_plus_ruby_include.hpp (which every TU includes).
-#include <rice/api.hpp>
 
 extern "C"
 #if defined(_WIN32)
