@@ -172,4 +172,32 @@ class BitmapTest < Minitest::Test
     assert_raises(RuntimeError) { Bmp::Bitmap.new(0, 100) }
     assert_raises(RuntimeError) { Bmp::Bitmap.new(100, 0) }
   end
+
+  def test_not_operator
+    empty = Bmp::Bitmap.new
+    assert(!empty)
+
+    image = Bmp::Bitmap.new(10, 10)
+    refute(!image)
+  end
+
+  def test_assign
+    source = Bmp::Bitmap.new(10, 10)
+    source.clear(Bmp::Red)
+
+    target = Bmp::Bitmap.new
+    target.assign(source)
+
+    assert_equal(10, target.width)
+    assert_equal(10, target.height)
+    assert_equal(Bmp::Red.r, target.get(0, 0).r)
+  end
+
+  def test_size
+    image = Bmp::Bitmap.new(20, 15)
+    assert_equal(300, image.size)
+
+    empty = Bmp::Bitmap.new
+    assert_equal(0, empty.size)
+  end
 end
