@@ -1,0 +1,20 @@
+# ruby-bindgen configuration — CMake build files for BitmapPlusPlus
+#
+# Usage (must run AFTER rice-bindings.yaml so the *-rb.cpp files exist):
+#   ruby-bindgen cmake-bindings.yaml
+#
+# The CMake generator scans `output:` for *-rb.cpp files and writes a
+# matching CMakeLists.txt (plus CMakePresets.json when `project:` is set).
+# Re-running this overwrites the current hand-tuned, comment-heavy
+# CMakeLists.txt and CMakePresets.json — see the regenerate-bindings
+# skill for guidance.
+
+project: bitmap_plus_plus_ruby
+output: .
+format: CMake
+
+# BitmapPlusPlus.hpp lives next to the generated *-rb.cpp files, and the
+# generated `#include <BitmapPlusPlus.hpp>` uses angle brackets, so the
+# ext/ directory must be on the compiler's include path.
+include_dirs:
+  - "${CMAKE_CURRENT_SOURCE_DIR}"

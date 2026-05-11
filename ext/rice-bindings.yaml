@@ -1,0 +1,39 @@
+# ruby-bindgen configuration — Rice C++ bindings for BitmapPlusPlus
+#
+# Usage:
+#   ruby-bindgen rice-bindings.yaml
+#
+# Paths are relative to this file (ext/). The single library header
+# BitmapPlusPlus.hpp is parsed by libclang and Rice C++ bindings are
+# emitted into the same directory.
+#
+# The `project` field drives three things:
+#   1. The generated extension entry point: Init_bitmap_plus_plus_ruby
+#   2. The project wrapper file names: bitmap_plus_plus_ruby-rb.{cpp,hpp}
+#   3. The CMake project/target name when cmake-bindings.yaml is regenerated
+# All three must stay in sync with `lib/bitmap-plus-plus.rb`, which does
+# `require "bitmap_plus_plus_ruby.so"`.
+
+project: bitmap_plus_plus_ruby
+input: .
+output: .
+format: Rice
+
+# Only the library header — the *-rb.{cpp,hpp} files in this directory
+# are ruby-bindgen output and must not be re-parsed as input.
+match:
+  - BitmapPlusPlus.hpp
+
+# Toolchain — BitmapPlusPlus.hpp is self-contained C++17, so no library
+# include paths are needed beyond the ext/ directory itself.
+clang-cl:
+  args:
+    - -I.
+    - -std=c++17
+    - -xc++
+
+clang:
+  args:
+    - -I.
+    - -std=c++17
+    - -xc++
