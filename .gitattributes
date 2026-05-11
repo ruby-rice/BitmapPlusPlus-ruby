@@ -11,8 +11,14 @@
 # Config files
 *.gemspec   text
 *.yml       text
+*.yaml      text
 *.json      text
 *.md        text
+*.txt       text
+*.pages     text
+
+# Ruby signatures
+*.rbs       text
 
 # Shell scripts
 *.sh        text eol=lf
