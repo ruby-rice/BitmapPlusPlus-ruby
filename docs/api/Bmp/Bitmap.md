@@ -52,7 +52,7 @@ get(x: [Integer](https://docs.ruby-lang.org/en/master/Integer.html), y: [Integer
 
 height -> [Integer](https://docs.ruby-lang.org/en/master/Integer.html)
 
-initialize_copy(other: Bmp::Bitmap) -> [NilClass](https://docs.ruby-lang.org/en/master/NilClass.html)
+initialize_copy(other: [Integer](https://docs.ruby-lang.org/en/master/Integer.html)) -> [Integer](https://docs.ruby-lang.org/en/master/Integer.html)
 
 inspect -> [String](https://docs.ruby-lang.org/en/master/String.html)
 
@@ -67,6 +67,8 @@ save(filename: [Std::Filesystem::Path](https://en.cppreference.com/w/cpp/filesys
 set(x: [Integer](https://docs.ruby-lang.org/en/master/Integer.html), y: [Integer](https://docs.ruby-lang.org/en/master/Integer.html), color: Bmp::Pixel) -> [NilClass](https://docs.ruby-lang.org/en/master/NilClass.html)
 
 size -> [Integer](https://docs.ruby-lang.org/en/master/Integer.html)
+
+to_bool -> [TrueClass](https://docs.ruby-lang.org/en/master/TrueClass.html)
 
 to_s -> [String](https://docs.ruby-lang.org/en/master/String.html)
 

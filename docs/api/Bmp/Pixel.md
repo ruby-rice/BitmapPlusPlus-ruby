@@ -20,7 +20,7 @@ r: [String](https://docs.ruby-lang.org/en/master/String.html) (read/write)
 
 ==(other: Bmp::Pixel) -> [TrueClass](https://docs.ruby-lang.org/en/master/TrueClass.html)
 
-assign(arg_0: Bmp::Pixel) -> [NilClass](https://docs.ruby-lang.org/en/master/NilClass.html)
+assign(other: Bmp::Pixel) -> [NilClass](https://docs.ruby-lang.org/en/master/NilClass.html)
 
 inspect -> [String](https://docs.ruby-lang.org/en/master/String.html)
 

@@ -1,5 +1,7 @@
-# Paths are relative to this file
-extension: ../lib/bitmap_plus_plus_ruby.so
+# Paths are relative to this file. Windows builds drop the extension into
+# lib/<RUBY_MAJOR>.<RUBY_MINOR>/; Linux/macOS into lib/. Adjust to match
+# the build that you want to document against.
+extension: ../lib/4.0/bitmap_plus_plus_ruby.so
 output: ./api
 
 # Note: Ruby core types are automatically linked to docs.ruby-lang.org
