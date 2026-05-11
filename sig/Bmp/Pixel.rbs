@@ -9,7 +9,7 @@ module Bmp
                | (rgb: Integer) -> NilClass
                | (red: String, green: String, blue: String) -> NilClass
     def ==: (other: Bmp::Pixel) -> TrueClass
-    def assign: (arg_0: Bmp::Pixel) -> NilClass
+    def assign: (other: Bmp::Pixel) -> NilClass
     def inspect: () -> String
     def to_s: () -> String
   end
